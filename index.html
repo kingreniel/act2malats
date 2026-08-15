@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Reniel Malate | IT Student Portfolio</title>
+    <style>
+        :root {
+            --bg-color: #0d1117;
+            --card-bg: #161b22;
+            --border-color: #30363d;
+            --accent-color: #58a6ff;
+            --accent-glow: rgba(88, 166, 255, 0.15);
+            --text-primary: #c9d1d9;
+            --text-heading: #f0f6fc;
+            --text-muted: #8b949e;
+            --tag-bg: #1f242c;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            line-height: 1.6;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        header {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #58a6ff, #bc8cff);
+        }
+
+        .profile-title {
+            font-size: 2.2rem;
+            color: var(--text-heading);
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-subtitle {
+            font-size: 1.1rem;
+            color: var(--accent-color);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+
+        .profile-bio {
+            color: var(--text-primary);
+            font-size: 1rem;
+            max-width: 700px;
+            margin-bottom: 20px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            background: var(--tag-bg);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
+        }
+
+        .badge:hover {
+            border-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+
+        /* Section Styling */
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            color: var(--text-heading);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 10px;
+        }
+
+        .section-title::before {
+            content: "//";
+            color: var(--accent-color);
+            font-family: monospace;
+            font-weight: bold;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border-color);
+            padding: 18px;
+            border-radius: 8px;
+        }
+
+        .skill-card h4 {
+            color: var(--text-heading);
+            font-size: 1rem;
+            margin-bottom: 8px;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .tag {
+            background: var(--accent-glow);
+            color: var(--accent-color);
+            font-size: 0.75rem;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        /* Projects & Experience */
+        .timeline-item {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid var(--border-color);
+            margin-bottom: 25px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: "";
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-color);
+        }
+
+        .item-title {
+            font-size: 1.1rem;
+            color: var(--text-heading);
+            font-weight: 600;
+        }
+
+        .item-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .item-desc {
+            font-size: 0.95rem;
+            color: var(--text-primary);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            padding: 20px 0;
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding: 20px 10px;
+            }
+            header, section {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- Header Profile -->
+        <header>
+            <h1 class="profile-title">King Reniel Malate</h1>
+            <div class="profile-subtitle">Information Technology Student & Aspiring Tech Professional</div>
+            <p class="profile-bio">
+                Passionate Information Technology student dedicated to learning modern web development, software engineering, and system administration. Driven by curiosity and a desire to solve real-world problems through clean code and efficient digital solutions.
+            </p>
+            <div class="contact-links">
+                <span class="badge">📍 Philippines</span>
+                <span class="badge">💻 IT Major</span>
+                <span class="badge">✉️ kingreniel.malate@example.com</span>
+            </div>
+        </header>
+
+        <!-- Technical Skills -->
+        <section>
+            <h2 class="section-title">Technical Expertise</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h4>Web Development</h4>
+                    <div class="skill-tags">
+                        <span class="tag">HTML5</span>
+                        <span class="tag">CSS3</span>
+                        <span class="tag">JavaScript</span>
+                        <span class="tag">Bootstrap</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4>Programming</h4>
+                    <div class="skill-tags">
+                        <span class="tag">Python</span>
+                        <span class="tag">Java</span>
+                        <span class="tag">C++</span>
+                        <span class="tag">PHP</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4>Databases</h4>
+                    <div class="skill-tags">
+                        <span class="tag">MySQL</span>
+                        <span class="tag">SQLite</span>
+                        <span class="tag">Database Design</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h4>Tools & OS</h4>
+                    <div class="skill-tags">
+                        <span class="tag">Git & GitHub</span>
+                        <span class="tag">VS Code</span>
+                        <span class="tag">Linux</span>
+                        <span class="tag">Networking</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Academic & Focus Areas -->
+        <section>
+            <h2 class="section-title">Academic & Project Highlights</h2>
+            
+            <div class="timeline-item">
+                <div class="item-title">Bachelor of Science in Information Technology</div>
+                <div class="item-meta">Undergraduate Degree Program</div>
+                <div class="item-desc">
+                    Focusing on core computing principles, object-oriented programming, database management systems, network fundamentals, and web application development.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="item-title">Student Web & Database Projects</div>
+                <div class="item-meta">Academic Coursework</div>
+                <div class="item-desc">
+                    Designed and built full-stack web concepts featuring responsive user interfaces, relational database schema creation, and secure backend data operations.
+                </div>
+            </div>
+
+            <div class="timeline-item">
+                <div class="item-title">System & Network Administration Practice</div>
+                <div class="item-meta">Lab & Hands-On Experience</div>
+                <div class="item-desc">
+                    Gained experience in configuring basic local area networks (LAN), managing Linux environment commands, and understanding cybersecurity fundamentals.
+                </div>
+            </div>
+        </section>
+
+        <!-- Career Goals -->
+        <section>
+            <h2 class="section-title">Career Aspirations</h2>
+            <p class="item-desc">
+                King Reniel aims to specialize in full-stack web development and cloud technologies. He continuously refines his technical knowledge through practical building, open-source exploration, and staying up-to-date with emerging industry trends.
+            </p>
+        </section>
+
+        <footer>
+            &copy; 2026 King Reniel Malate — IT Student Profile Page
+        </footer>
+    </div>
+
+</body>
+</html>
